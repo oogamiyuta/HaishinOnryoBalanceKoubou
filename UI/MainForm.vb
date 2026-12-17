@@ -33,16 +33,16 @@ Dim fileLabel As New Label With {
 .Text = "録画ファイル(mp4/mkv/wav等、ドラッグ&ドロップ可。読み取り専用で診断します):",
 .Location = New Point(12, 8),.AutoSize = True}
 _fileBox.Location = New Point(12, 32)
-_fileBox.Width = 800
-_fileBox.Anchor = AnchorStyles.Top Or AnchorStyles.Left Or AnchorStyles.Right
+_fileBox.Width = 790
+_fileBox.Anchor = AnchorStyles.Top Or AnchorStyles.Left
 Dim browseButton As New Button With {.Text = "参照...",.Location = New Point(822, 30),.Width = 90}
-browseButton.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+browseButton.Anchor = AnchorStyles.Top Or AnchorStyles.Left
 AddHandler browseButton.Click, AddressOf OnBrowse
 _analyzeButton.Text = "診断する"
 _analyzeButton.Location = New Point(922, 30)
 _analyzeButton.Width = 120
 _analyzeButton.Height = 32
-_analyzeButton.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+_analyzeButton.Anchor = AnchorStyles.Top Or AnchorStyles.Left
 AddHandler _analyzeButton.Click, AddressOf OnAnalyze
 _statusLabel.Location = New Point(12, 66)
 _statusLabel.AutoSize = True
@@ -53,19 +53,19 @@ SetupGrid()
 Dim bottomPanel As New Panel With {.Dock = DockStyle.Bottom,.Height = 250}
 Dim reportLabel As New Label With {.Text = "バランス判定と調整アドバイス:",.Location = New Point(12, 4),.AutoSize = True}
 _reportBox.Location = New Point(12, 28)
-_reportBox.Size = New Size(620, 210)
+_reportBox.Size = New Size(620, 300)
 _reportBox.Multiline = True
 _reportBox.ReadOnly = True
 _reportBox.ScrollBars = ScrollBars.Vertical
-_reportBox.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left Or AnchorStyles.Right
+_reportBox.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left
 Dim clipLabel As New Label With {.Text = "音割れ区間:",.Location = New Point(648, 4),.AutoSize = True}
-clipLabel.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+clipLabel.Anchor = AnchorStyles.Top Or AnchorStyles.Left
 _clipBox.Location = New Point(648, 28)
-_clipBox.Size = New Size(400, 210)
+_clipBox.Size = New Size(400, 300)
 _clipBox.Multiline = True
 _clipBox.ReadOnly = True
 _clipBox.ScrollBars = ScrollBars.Vertical
-_clipBox.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Right
+_clipBox.Anchor = AnchorStyles.Top Or AnchorStyles.Bottom Or AnchorStyles.Left
 bottomPanel.Controls.AddRange(New Control() {reportLabel, _reportBox, clipLabel, _clipBox})
 
 Controls.Add(_grid)
